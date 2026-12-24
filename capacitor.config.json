@@ -1,0 +1,1 @@
+{ "appId": "de.kartenscanner.app", "appName": "PokeCard Scanner", "webDir": "dist", "android": { "backgroundColor": "#05071f" }, "plugins": { "SystemBars": { "style": "DARK" } } }

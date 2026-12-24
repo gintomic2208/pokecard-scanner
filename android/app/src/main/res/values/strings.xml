@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">PokeCard Scanner</string>
+    <string name="title_activity_main">PokeCard Scanner</string>
+    <string name="package_name">de.kartenscanner.app</string>
+    <string name="custom_url_scheme">de.kartenscanner.app</string>
+</resources>
