@@ -106,7 +106,7 @@ Neue Sets holst du mit `npm run index`. Einen API-Key brauchst du zum Bauen nich
 Quellen, Messwerte und Technik: [DOKU.md](DOKU.md)
 
 ## Lizenz
-Für den Quellcode ist noch keine Lizenz festgelegt. Bis dahin gelten die gesetzlichen Urheberrechte: ansehen ja, weiterverwenden nur nach Rücksprache. Für Bestandteile anderer gelten deren Lizenzen:
+Copyright (C) 2026 gintomic2208. Der Quellcode steht unter der [GNU AGPL 3.0](LICENSE): Du darfst ihn nutzen, ändern und weitergeben. Gibst du die App oder eine geänderte Version weiter, musst du auch deren Quellcode unter derselben Lizenz anbieten. Logos, Hintergründe und Kartenbilder sind davon ausgenommen. Für Bestandteile anderer gelten deren Lizenzen:
 - Kartenerkennung [LeoTri/pokemon-card-detector](https://huggingface.co/LeoTri/pokemon-card-detector): AGPL-3.0
 - Kartendaten, Bilder und Preise [CardCorpus](https://cardcorpus.com): CC BY 4.0
 - [DINOv2](https://huggingface.co/onnx-community/dinov2-small) und [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR): Apache-2.0
