@@ -68,7 +68,7 @@ Fotos und Sammlung liegen nur auf dem Handy. Wenn du die App deinstallierst, sin
 - In einem Test mit 92 echten Fotos stand die richtige Karte 82-mal auf Platz 1. Vergleiche das Ergebnis immer mit deiner Karte.
 - Bei Karten ohne klaren Rahmen (etwa Full Art) musst du die Centering-Linien selbst setzen. Das Ergebnis sagt keine PSA-Note voraus.
 - Preise sind Marktwerte, keine Garantie. Den Zustand deiner Karte bewertet die App nicht.
-- Neue Sets kommen erst mit einer neuen App-Version dazu.
+- Das ist die endgültige Version, weitere sind nicht geplant. Der Kartenkatalog hat den Stand 23.12.2026, später erschienene Sets erkennt die App nicht. Preise werden weiter aktuell abgerufen, solange die Quellen erreichbar sind.
 
 ## Selbst bauen (für Entwickler)
 Die Anleitung ist für Windows geschrieben und dort getestet.
