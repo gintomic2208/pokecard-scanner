@@ -26,6 +26,13 @@ Capacitor-App (TypeScript, Preact). Alle Modelle laufen per WebAssembly auf dem 
 Kartendetektor → Kanten → Bildvergleich mit 53.472 Katalogbildern (DINOv2) → Texterkennung (PaddleOCR) für Name, Nummer und Sprache. „Sicher“ meldet die App nur bei mehreren übereinstimmenden Belegen. Die Variante wählt immer der Nutzer, wenn es mehrere gibt.
 Sammlung und Fotos liegen in der App-Datenbank (IndexedDB).
 
+## Sprachen der App
+Deutsch, Englisch, Spanisch, Französisch, Japanisch. Alle Texte liegen in `src/lang/`, `de.ts` ist die Vorlage. Eine neue Sprache braucht eine Datei dort, einen Eintrag in `index.ts` und die offiziellen Seltenheiten in `rarity.ts`.
+- **Gespeichertes:** Kern und Sammlung verwenden immer die deutschen Texte. Übersetzt wird erst beim Anzeigen, deshalb wechseln auch früher gespeicherte Karten die Sprache.
+- **Karten- und Setnamen** kommen aus CardCorpus. Groß steht, was auf der Karte gedruckt ist, darunter der offizielle Name in der App-Sprache. Japanische und europäische Sets haben keine feste Zuordnung: Dort wird der Kartenname über den englischen Namen gefunden, das Set steht auf Englisch. Ist nichts bekannt, fehlt die zweite Zeile (bei japanischen Karten rund 3 %).
+- **Seltenheiten** nennt die Datenquelle nur auf Englisch. Übersetzungen nach PokéWiki, WikiDex, Poképédia und TCGdex (26.12.2026), weil die Pokémon-Seiten automatische Abrufe sperren. Ohne Beleg bleibt die englische Bezeichnung, vor allem auf Japanisch.
+- **Sondervarianten** (z. B. Stempel) heißen in der Quelle nur englisch. Attacken und Typen zeigt die App nicht an.
+
 ## Messwerte
 Stand Version 2.1, 92 Fotos (Handy, Kleinanzeigen, eBay): 82 richtig auf Platz 1, 61 als sicher gemeldet, davon 0 falsch, 3 ohne gefundene Karte.
 Füllt die Karte das Foto fast aus, verfehlt der Detektor sie. Deshalb läuft er dreimal mit verschiedenem künstlichem Rand, der rechtwinkligste Umriss gewinnt. Ganz ohne Rand ums Motiv bleibt es trotzdem unzuverlässig (im Test rund zwei Drittel).

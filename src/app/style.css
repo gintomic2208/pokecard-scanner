@@ -5,7 +5,7 @@ body { margin: 0; background: var(--bg); color: var(--text); }
 .app { max-width: 560px; min-height: 100dvh; margin: auto; padding: env(safe-area-inset-top) 0 calc(76px + env(safe-area-inset-bottom)); }
 main { padding: 16px; display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
 h1 { font-size: 1.6rem; line-height: 1.2; margin: 4px 0; } h2 { font-size: 1.2rem; margin: 0; } h3 { font-size: 1rem; margin: 8px 0 0; } p { margin: 0; }
-a { color: var(--cyan); } ol, ul { margin: 0; padding-left: 20px; }
+:lang(ja) { word-break: auto-phrase; line-break: strict; } a { color: var(--cyan); } ol, ul { margin: 0; padding-left: 20px; }
 small, .fine, .meta, .origin { color: var(--soft); font-size: .875rem; } small { display: block; }
 .icon { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 button, input, select { font: inherit; color: inherit; }
@@ -41,7 +41,7 @@ summary { min-height: 48px; display: list-item; align-content: center; cursor: p
 .prices { display: grid; gap: 14px; } .value { padding-top: 14px; border-top: 1px solid var(--line); } .value h3 { margin: 0; font-weight: 600; } .amount { font-size: 1.3rem; font-weight: 700; font-variant-numeric: tabular-nums; } .big .amount { font-size: 1.9rem; color: var(--green); } .value .amount.none { font-size: 1.1rem; font-weight: 400; color: var(--soft); } .amount small { display: inline; }
 .kind { color: var(--text); } .kind.angebot { color: var(--amber); } .kind.verkauf { color: var(--green); }
 .total { display: grid; } .total b { font-size: 2.2rem; line-height: 1.2; color: var(--green); } .total span { color: var(--soft); } .sort { display: flex; justify-content: space-between; gap: 8px; } .sort > button { min-width: 48px; padding: 8px; } .sort .chips button { padding: 8px 12px; }
-.empty { min-height: 60dvh; align-content: center; justify-items: center; text-align: center; } .own { width: 100%; max-height: 60dvh; object-fit: contain; }
+.empty { min-height: 60dvh; align-content: center; justify-items: center; text-align: center; } .welcome { min-height: 100dvh; } .welcome img { border-radius: 22px; } .welcome .chips { justify-content: center; } .own { width: 100%; max-height: 60dvh; object-fit: contain; }
 .facts { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; margin: 0; } dt { color: var(--soft); } dd { margin: 0; }
 
 .centering { display: grid; gap: 12px; } .stage { position: relative; } .stage img { display: block; width: 100%; aspect-ratio: 1100 / 1497; border-radius: 8px; } .stage svg { position: absolute; inset: 0; width: 100%; height: 100%; }

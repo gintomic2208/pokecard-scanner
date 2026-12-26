@@ -7,7 +7,7 @@ const CATALOGS: Record<string, Language> = { english: 'en', german: 'de', french
 const CATALOG_OF = Object.fromEntries(Object.entries(CATALOGS).map(([c, l]) => [l, c])) as Record<Language, string>;
 export const languageOf = (set: string) => CATALOGS[set.split('/')[0]!]!;
 
-export const fold = (s: string) => s.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+export const fold = (s: string) => s.normalize('NFKD').replace(/[\u0300-\u036f\u3099\u309a]/g, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 
 export class Catalog {
   readonly cards: CardRef[];
@@ -24,6 +24,7 @@ export class Catalog {
   private rowOf = new Map<string, number>();
   private byNumber = new Map<string, CardRef[]>();
   private names = new Map<string, CardRef[]>();
+  private translated = new Map<Language, Map<string, string>>();
 
   constructor(data: { built: string; sets: Record<string, SetInfo>; rows: string[][] }) {
     this.built = data.built;
@@ -66,6 +67,17 @@ export class Catalog {
     if (card.language === language) return card;
     if (card.language === 'ja' || language === 'ja') return undefined;
     return this.byKey.get(`${CATALOG_OF[language]}/${card.set.split('/')[1]}/${card.id}`);
+  }
+  /** Offizieller Name von Karte und Set in einer anderen Sprache; leer, wenn nichts bekannt ist oder dasselbe auf der Karte steht. */
+  localName(card: CardRef, language: Language): string {
+    const same = this.inLanguage(card, language), english = plain(card.language === 'en' ? card.name : card.englishName);
+    if (!this.translated.has(language)) {
+      const m = new Map<string, string>();
+      for (const c of this.cards) if (c.language === language && c.englishName && !m.has(plain(c.englishName))) m.set(plain(c.englishName), plain(c.name));
+      this.translated.set(language, m);
+    }
+    const name = same?.name ?? (language === 'en' ? english : this.translated.get(language)!.get(english)), set = same?.setName ?? this.sets[card.set]?.englishName;
+    return [name !== card.name && name, set !== card.setName && set].filter(Boolean).join(' · ');
   }
   languages(card: CardRef): Language[] { return LANGUAGES.filter(l => this.inLanguage(card, l)); }
 
@@ -124,5 +136,7 @@ export class Catalog {
 export const numberKey = (s: string) => s.toUpperCase().replace(/\s+/g, '').replace(/(^|\/|[A-Z])0+(?=\d)/g, '$1');
 
 export const squash = (s: string) => fold(s).replace(/ /g, '');
+/** Ohne Zusätze der Datenquelle: „Bulbasaur (Snap)“ wird „Bulbasaur“. */
+const plain = (name: string) => name.replace(/ \([^)]*\)$/, '');
 const isBase = (c: CardRef) => c.language === 'en' || c.language === 'ja';
 const push = <K, V>(m: Map<K, V[]>, k: K, v: V) => { const l = m.get(k); if (l) l.push(v); else m.set(k, [v]); };

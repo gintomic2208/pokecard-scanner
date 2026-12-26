@@ -1,4 +1,5 @@
 // Rechnet im Hintergrund, damit die Oberfläche flüssig bleibt. Alle Fotos bleiben auf dem Gerät.
+import { de, fill } from '../lang/de.ts';
 import { Catalog } from '../core/catalog.ts';
 import { getDetails, toEdition } from '../core/details.ts';
 import { resize, type Image, type Quad } from '../core/image.ts';
@@ -50,8 +51,8 @@ ready.catch(() => {});
 
 async function decode(blob: Blob): Promise<Image> {
   let bmp: ImageBitmap;
-  try { bmp = await createImageBitmap(blob); } catch { throw new AppError(415, 'bild', 'Diese Datei lässt sich nicht als Bild öffnen. Bitte ein Foto als JPG oder PNG verwenden.'); }
-  if (Math.min(bmp.width, bmp.height) < 200) throw new AppError(422, 'bild', 'Das Bild ist zu klein. Bitte ein größeres Foto verwenden.');
+  try { bmp = await createImageBitmap(blob); } catch { throw new AppError(415, 'bild', de.photo_unreadable); }
+  if (Math.min(bmp.width, bmp.height) < 200) throw new AppError(422, 'bild', de.photo_tiny);
   const k = Math.min(1, 3000 / Math.max(bmp.width, bmp.height)), width = Math.round(bmp.width * k), height = Math.round(bmp.height * k);
   const g = new OffscreenCanvas(width, height).getContext('2d', { willReadFrequently: true })!;
   g.imageSmoothingQuality = 'high'; g.drawImage(bmp, 0, 0, width, height); bmp.close();
@@ -73,7 +74,7 @@ async function finish(img: Image, photo: Blob, known?: { quads: Quad[]; selected
   return { ...analysis, photo, width: img.width, height: img.height, card: view && await jpeg(view), thumb: view && await jpeg(resize(view, 330, 449), 0.85) };
 }
 
-const card = async (key: string): Promise<CardRef> => { const c = (await ready).get(key); if (!c) throw new AppError(404, 'karte', 'Diese Karte gibt es im Katalog nicht.'); return c; };
+const card = async (key: string): Promise<CardRef> => { const c = (await ready).get(key); if (!c) throw new AppError(404, 'karte', de.card_unknown); return c; };
 
 const waiting = new Map<number, { ok: (r: Response) => void; no: (e: Error) => void }>();
 let calls = 0;
@@ -91,11 +92,12 @@ const api = {
     const img = await decode(blob), k = Math.min(1, 2000 / Math.max(img.width, img.height));
     return finish(img, await jpeg(k < 1 ? resize(img, Math.round(img.width * k), Math.round(img.height * k)) : img, 0.86));
   },
-  async select(index: number) { if (!last?.quads[index]) throw new AppError(404, 'scan', 'Diese Aufnahme ist nicht mehr vorhanden. Bitte neu fotografieren.'); return finish(last.img, last.photo, { quads: last.quads, selected: index }); },
+  async select(index: number) { if (!last?.quads[index]) throw new AppError(404, 'scan', de.photo_gone); return finish(last.img, last.photo, { quads: last.quads, selected: index }); },
   async search(text: string, language?: Language) { return (await ready).search(text, language); },
   async details(key: string) { return getDetails(await store, await ready, await card(key)); },
   async edition(key: string, variant: Variant) { const c = await card(key); return toEdition((await ready).sets[c.set], c.language, variant); },
   async inLanguage(key: string, language: Language) { return (await ready).inLanguage(await card(key), language) ?? null; },
+  async localName(key: string, language: Language) { return (await ready).localName(await card(key), language); },
   async valuation(key: string, variant: string, psaKey: string, how: { fresh?: boolean; psa?: boolean }) { return getValuation({ store: await store, catalog: await ready, psaKey, fetcher }, await card(key), variant, how); },
 };
 export type Api = typeof api;
@@ -114,6 +116,6 @@ self.onmessage = async ({ data }: MessageEvent<Call | Answer | Setup>) => {
   try { self.postMessage({ id, value: await (api[name] as (...a: never[]) => Promise<unknown>)(...args) }); }
   catch (e) {
     if (!(e instanceof AppError)) console.error(e);
-    self.postMessage({ id, error: e instanceof AppError ? { code: e.code, message: e.message } : { code: 'intern', message: `Das hat nicht geklappt. Bitte noch einmal versuchen. (${String(e).slice(0, 160)}, Speicher ${memory} GB)` } });
+    self.postMessage({ id, error: e instanceof AppError ? { code: e.code, message: e.message } : { code: 'intern', message: fill(de.failed_detail, { detail: String(e).slice(0, 160), gb: memory }) } });
   }
 };

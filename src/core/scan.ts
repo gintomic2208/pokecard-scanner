@@ -1,3 +1,4 @@
+import { de } from '../lang/de.ts';
 import type { Catalog } from './catalog.ts';
 import { cardView, clarity, findFrame } from './centering.ts';
 import type { Image, Quad } from './image.ts';
@@ -12,7 +13,7 @@ export async function analyse(rt: Runtime, catalog: Catalog, img: Image, known?:
   const rough = quads[selected];
   if (!rough) return {
     view: null,
-    analysis: { quads, selected: -1, recognition: null, centering: null, issues: [{ code: 'keine-karte', severity: 'stop', text: 'Auf dem Foto ist keine Kartenvorderseite zu erkennen. Lege die Karte mit dem Bild nach oben auf einen einfarbigen Untergrund und fotografiere sie von oben.' }] },
+    analysis: { quads, selected: -1, recognition: null, centering: null, issues: [{ code: 'keine-karte', severity: 'stop', text: de.photo_no_card }] },
   };
   const { upright, ...recognition } = await recognize(rt, catalog, img, rough), quad = upright, view = cardView(img, quad);
   return { view, analysis: { quads: quads.map((q, i) => i === selected ? quad : q), selected, issues: photoIssues(img, quad, clarity(view), quads.length), recognition, centering: findFrame(view) } };
