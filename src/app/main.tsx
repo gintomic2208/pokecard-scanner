@@ -69,6 +69,10 @@ function Settings({ catalog, onLanguage }: { catalog: { cards: number; built: st
       {saved && <p role="status">{t(saved)}</p>}
       <p class="fine">{t('key_private')}</p>
     </section>
+    <section class="panel"><h2>{t('donate')}</h2>
+      <p>{t('donate_about')}</p>
+      <a class="button primary" href="https://www.paypal.com/paypalme/gintomic2208" target="_blank" rel="noreferrer"><Icon name="out" />{t('donate_button')}</a>
+    </section>
     <section class="panel"><h2>{t('data')}</h2>
       {catalog && <p>{t('catalog', { n: catalog.cards.toLocaleString(locale()), day: day(catalog.built) })}</p>}
       <p>{t('data_local')}</p>

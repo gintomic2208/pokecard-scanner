@@ -104,6 +104,7 @@ export const de = {
   key: 'API-Schlüssel', key_save: 'Speichern', key_saved: 'Schlüssel gespeichert.', key_removed: 'Schlüssel entfernt.', key_private: 'Der Schlüssel bleibt auf diesem Handy und wird nur an PokemonPriceTracker geschickt.',
   data: 'Daten und Lizenzen', catalog: '{n} Karten in 7 Sprachen, Stand {day}. Neuere Sets kommen mit einer neuen App-Version.', data_local: 'Fotos und Sammlung liegen nur auf diesem Handy. Wenn du die App deinstallierst, sind sie weg.',
   license_cards: 'Kartendaten, Bilder und Preise (Cardmarket, TCGplayer): {link}, CC BY 4.0', license_detector: 'Kartenerkennung: LeoTri pokemon-card-detector, AGPL-3.0', license_models: 'Bildvergleich: DINOv2, Apache-2.0. Texterkennung: PaddleOCR, Apache-2.0',
+  donate: 'App unterstützen', donate_about: 'Die App ist kostenlos. Wenn sie dir gefällt, kannst du freiwillig spenden. Den Betrag wählst du bei PayPal selbst.', donate_button: 'Mit PayPal spenden',
   unofficial: 'Inoffizielle App, keine Verbindung zu Nintendo, The Pokémon Company oder PSA.',
 };
 export type Texts = Record<keyof typeof de, string>;

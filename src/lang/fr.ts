@@ -94,5 +94,6 @@ export const fr: Texts = {
   key: 'Clé API', key_save: 'Enregistrer', key_saved: 'Clé enregistrée.', key_removed: 'Clé supprimée.', key_private: 'La clé reste sur ce téléphone et n’est envoyée qu’à PokemonPriceTracker.',
   data: 'Données et licences', catalog: '{n} cartes en 7 langues, au {day}. Les séries plus récentes arrivent avec une nouvelle version de l’appli.', data_local: 'Les photos et la collection se trouvent uniquement sur ce téléphone. Si tu désinstalles l’appli, elles sont perdues.',
   license_cards: 'Données des cartes, images et prix (Cardmarket, TCGplayer) : {link}, CC BY 4.0', license_detector: 'Détection des cartes : LeoTri pokemon-card-detector, AGPL-3.0', license_models: 'Comparaison d’images : DINOv2, Apache-2.0. Reconnaissance de texte : PaddleOCR, Apache-2.0',
+  donate: 'Soutenir l’appli', donate_about: 'L’appli est gratuite. Si elle te plaît, tu peux faire un don volontaire. Tu choisis le montant sur PayPal.', donate_button: 'Faire un don avec PayPal',
   unofficial: 'Appli non officielle, sans lien avec Nintendo, The Pokémon Company ou PSA.',
 };

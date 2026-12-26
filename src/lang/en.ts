@@ -94,5 +94,6 @@ export const en: Texts = {
   key: 'API key', key_save: 'Save', key_saved: 'Key saved.', key_removed: 'Key removed.', key_private: 'The key stays on this phone and is only sent to PokemonPriceTracker.',
   data: 'Data and licenses', catalog: '{n} cards in 7 languages, as of {day}. Newer sets come with a new app version.', data_local: 'Photos and your collection are stored only on this phone. If you uninstall the app, they are gone.',
   license_cards: 'Card data, images and prices (Cardmarket, TCGplayer): {link}, CC BY 4.0', license_detector: 'Card detection: LeoTri pokemon-card-detector, AGPL-3.0', license_models: 'Image matching: DINOv2, Apache-2.0. Text recognition: PaddleOCR, Apache-2.0',
+  donate: 'Support the app', donate_about: 'The app is free. If you like it, you can make a voluntary donation. You choose the amount on PayPal.', donate_button: 'Donate with PayPal',
   unofficial: 'Unofficial app, not affiliated with Nintendo, The Pokémon Company or PSA.',
 };

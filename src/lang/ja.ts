@@ -94,5 +94,6 @@ export const ja: Texts = {
   key: 'API キー', key_save: '保存', key_saved: 'キーを保存しました。', key_removed: 'キーを削除しました。', key_private: 'キーはこのスマホにだけ保存され、PokemonPriceTracker 以外には送信されません。',
   data: 'データとライセンス', catalog: '7言語 {n}枚収録、{day} 時点。新しいセットはアプリの新バージョンで追加されます。', data_local: '写真とコレクションはこのスマホにだけ保存されます。アプリを削除すると消えます。',
   license_cards: 'カード情報・画像・価格（Cardmarket、TCGplayer）：{link}、CC BY 4.0', license_detector: 'カード検出：LeoTri pokemon-card-detector、AGPL-3.0', license_models: '画像照合：DINOv2、Apache-2.0。文字認識：PaddleOCR、Apache-2.0',
+  donate: 'アプリを応援する', donate_about: 'このアプリは無料です。気に入っていただけたら、任意でご寄付いただけます。金額は PayPal でご自由に選べます。', donate_button: 'PayPal で寄付する',
   unofficial: '非公式アプリです。任天堂、株式会社ポケモン、PSA とは関係ありません。',
 };
