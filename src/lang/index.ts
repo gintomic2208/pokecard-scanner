@@ -32,6 +32,7 @@ patterns.sort((a, b) => de[b.key].length - de[a.key].length); // das genaueste M
 /** Übersetzt einen deutschen Text aus Kern oder Sammlung. Unbekanntes, etwa ein Setname, bleibt wie es ist. */
 export function say(text: string): string {
   if (ui === 'de') return text;
+  if (text.includes('\n')) return text.split('\n').map(say).join('\n'); // eigenständige Meldungen, jede kann mehrere Sätze haben
   const key = exact.get(text);
   if (key) return t(key);
   for (const p of patterns) { const m = p.re.exec(text); if (m) return t(p.key, Object.fromEntries(p.names.map((n, i) => [n, say(m[i + 1]!)]))); }

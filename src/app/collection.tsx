@@ -52,7 +52,7 @@ export function EntryView({ store, id, onBack, onOpen }: { store: Store; id: str
   const refresh = async () => {
     if (!e) return;
     setBusy(true); setError('');
-    try { await change({ valuation: keepPsa(await api.valuation(e.card.key, e.variant.id, psaKey(), { fresh: true }), e.valuation) }); } catch (x) { setError(`${message(x)} ${de.prices_kept}`); }
+    try { await change({ valuation: keepPsa(await api.valuation(e.card.key, e.variant.id, psaKey(), { fresh: true }), e.valuation) }); } catch (x) { setError(`${message(x)}\n${de.prices_kept}`); }
     setBusy(false);
   };
   const remove = async () => { try { await store.remove(id); onBack(); } catch { setError(de.delete_failed); } };

@@ -29,6 +29,8 @@ test('Deutsche Texte aus Kern und alter Sammlung werden beim Anzeigen übersetzt
   // Alle festen Texte der Preislogik müssen in jeder Sprache ankommen
   const v = valuate({ card: { key: 'k', set: 's', id: '4', name: 'A', englishName: '', number: '', rarity: '', picture: '', language: 'de', setName: 'S' }, variant: 'holo', usdPerEur: 1, now: '', stale: false, own: { cardmarket: { day: '' }, cards: { 4: { holo: { cardmarket: { trend: 1, avg1: 1, avg7: 1, avg30: 1, low: 1 } } } } }, ownProducts: null, en: null, enProducts: null, graded: null });
   for (const l of ['en', 'es', 'fr', 'ja'] as Ui[]) { setUi(l); for (const p of [v.raw.price!, v.lastSaleRaw.price!, ...v.more]) for (const s of [p.label, p.note]) if (s) assert.notEqual(say(s), s, `${l}: ${s}`); }
+  // Fehler beim Aktualisieren: mehrsätzige Meldung plus Zusatz, durch Zeilenumbruch getrennt
+  for (const l of ['en', 'es', 'fr', 'ja'] as Ui[]) { setUi(l); for (const [key, values] of [['limit_minutes', { source: 'PokemonPriceTracker', n: 2 }], ['offline', { source: de.source_prices }], ['psa_bad_key', {}]] as const) assert.equal(say(`${fill(de[key], values)}\n${de.prices_kept}`), `${say(fill(de[key], values))}\n${ALL[l].prices_kept}`); }
   setUi('de'); assert.equal(say(de.failed), de.failed);
 });
 
