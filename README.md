@@ -1,5 +1,9 @@
 # PokeCard Scanner
 
+[🇩🇪 Deutsch](README.md) · [🇬🇧 English](README.en.md) · [🇪🇸 Español](README.es.md) · [🇫🇷 Français](README.fr.md) · [🇯🇵 日本語](README.ja.md)
+
+**Multilingual:** Die App gibt es auf Deutsch, Englisch, Spanisch, Französisch und Japanisch.
+
 Android-App: Pokémon-Karte fotografieren, erkennen lassen, Wert ansehen und in der Sammlung speichern. Die Erkennung läuft auf dem Handy, ohne eigenen Server und ohne Konto.
 
 > [!IMPORTANT]
@@ -16,6 +20,7 @@ Android-App: Pokémon-Karte fotografieren, erkennen lassen, Wert ansehen und in 
 </p>
 
 ## Was die App kann
+- **Multilingual:** 5 App-Sprachen. Du wählst beim ersten Start und kannst jederzeit unter **Einstellungen** wechseln. Zu jeder Karte zeigt die App auch den offiziellen Namen in deiner Sprache, soweit bekannt.
 - **Karte erkennen:** Name, Set, Nummer und Sprache aus einem Foto (Deutsch, Englisch, Japanisch, Französisch, Italienisch, Spanisch, Portugiesisch). Ist sie nicht sicher, fragt sie nach.
 - **Preise anzeigen:** Marktpreis und Schnitt der letzten Verkäufe von Cardmarket und TCGplayer, jeweils mit Quelle und Datum. Fehlt ein Preis, steht dort „nicht verfügbar“.
 - **PSA-10-Preise** auf Knopfdruck, für englische und japanische Karten, **mit eigenem API-Key**.
@@ -29,7 +34,7 @@ Du brauchst ein Handy mit **Android 8 oder neuer**, rund 105 MB für den Downloa
 1. Öffne diese Seite auf dem Handy und lade [**PokeCard-Scanner.apk** herunter](https://github.com/gintomic2208/pokecard-scanner/releases/latest/download/PokeCard-Scanner.apk).
 2. Tippe die Datei nach dem Download an.
 3. Android fragt, ob dein Browser Apps installieren darf. Tippe auf „Einstellungen“, erlaube es für diese Quelle und geh zurück.
-4. Tippe auf „Installieren“ und öffne danach „PokeCard Scanner“.
+4. Tippe auf „Installieren“, öffne danach „PokeCard Scanner“ und wähle deine Sprache.
 
 Warnt Google Play Protect, liegt das daran, dass die App nicht aus dem Play Store kommt. Der ganze Quellcode steht hier zum Nachsehen.
 
@@ -68,7 +73,7 @@ Fotos und Sammlung liegen nur auf dem Handy. Wenn du die App deinstallierst, sin
 - In einem Test mit 92 echten Fotos stand die richtige Karte 82-mal auf Platz 1. Vergleiche das Ergebnis immer mit deiner Karte.
 - Bei Karten ohne klaren Rahmen (etwa Full Art) musst du die Centering-Linien selbst setzen. Das Ergebnis sagt keine PSA-Note voraus.
 - Preise sind Marktwerte, keine Garantie. Den Zustand deiner Karte bewertet die App nicht.
-- Das ist die endgültige Version, weitere sind nicht geplant. Der Kartenkatalog hat den Stand 23.12.2026, später erschienene Sets erkennt die App nicht. Preise werden weiter aktuell abgerufen, solange die Quellen erreichbar sind.
+- Der Kartenkatalog hat den Stand 23.12.2026, später erschienene Sets erkennt die App nicht. Preise werden weiter aktuell abgerufen, solange die Quellen erreichbar sind.
 
 ## Selbst bauen (für Entwickler)
 Die Anleitung ist für Windows geschrieben und dort getestet.
