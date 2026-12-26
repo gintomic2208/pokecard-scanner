@@ -1,7 +1,7 @@
 // Vorlage für alle Sprachen. Kern und Worker liefern immer diese deutschen Texte, auch gespeichert; übersetzt wird erst beim Anzeigen (siehe index.ts).
 export const de = {
   // Reiter und Start
-  tab_scan: 'Scannen', tab_collection: 'Sammlung', tab_settings: 'Einstellungen',
+  tab_scan: 'Scannen', tab_collection: 'Sammlung', tab_donate: 'Spenden', tab_settings: 'Einstellungen',
   app_starting: 'App wird gestartet …', storage_blocked: 'Der Speicher der App lässt sich nicht öffnen. Ist auf dem Handy noch Platz frei?',
   worker_failed: 'Die Erkennung konnte nicht starten. Bitte die App neu öffnen und Android System WebView aktualisieren.',
   failed: 'Das hat nicht geklappt.', failed_detail: 'Das hat nicht geklappt. Bitte noch einmal versuchen. ({detail}, Speicher {gb} GB)',

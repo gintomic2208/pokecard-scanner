@@ -1,7 +1,7 @@
 import type { Texts } from './de.ts';
 
 export const en: Texts = {
-  tab_scan: 'Scan', tab_collection: 'Collection', tab_settings: 'Settings',
+  tab_scan: 'Scan', tab_collection: 'Collection', tab_donate: 'Donate', tab_settings: 'Settings',
   app_starting: 'Starting the app …', storage_blocked: 'The app storage can’t be opened. Is there free space left on your phone?',
   worker_failed: 'Card recognition couldn’t start. Please reopen the app and update Android System WebView.',
   failed: 'That didn’t work.', failed_detail: 'That didn’t work. Please try again. ({detail}, memory {gb} GB)',

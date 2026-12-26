@@ -1,7 +1,7 @@
 import type { Texts } from './de.ts';
 
 export const ja: Texts = {
-  tab_scan: 'スキャン', tab_collection: 'コレクション', tab_settings: '設定',
+  tab_scan: 'スキャン', tab_collection: 'コレクション', tab_donate: '寄付', tab_settings: '設定',
   app_starting: 'アプリを起動しています…', storage_blocked: 'アプリの保存領域を開けません。スマホの空き容量を確認してください。',
   worker_failed: 'カード認識を開始できませんでした。アプリを開き直し、Android System WebView を更新してください。',
   failed: 'うまくいきませんでした。', failed_detail: 'うまくいきませんでした。もう一度お試しください。({detail}、メモリ {gb} GB)',

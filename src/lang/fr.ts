@@ -1,7 +1,7 @@
 import type { Texts } from './de.ts';
 
 export const fr: Texts = {
-  tab_scan: 'Scanner', tab_collection: 'Collection', tab_settings: 'Réglages',
+  tab_scan: 'Scanner', tab_collection: 'Collection', tab_donate: 'Don', tab_settings: 'Réglages',
   app_starting: 'Démarrage de l’appli…', storage_blocked: 'Impossible d’ouvrir le stockage de l’appli. Reste-t-il de la place sur le téléphone ?',
   worker_failed: 'La reconnaissance n’a pas pu démarrer. Rouvre l’appli et mets à jour Android System WebView.',
   failed: 'Ça n’a pas fonctionné.', failed_detail: 'Ça n’a pas fonctionné. Réessaie. ({detail}, mémoire {gb} Go)',

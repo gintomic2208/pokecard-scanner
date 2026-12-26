@@ -1,7 +1,7 @@
 import type { Texts } from './de.ts';
 
 export const es: Texts = {
-  tab_scan: 'Escanear', tab_collection: 'Colección', tab_settings: 'Ajustes',
+  tab_scan: 'Escanear', tab_collection: 'Colección', tab_donate: 'Donar', tab_settings: 'Ajustes',
   app_starting: 'Iniciando la app…', storage_blocked: 'No se puede abrir el almacenamiento de la app. ¿Queda espacio libre en el móvil?',
   worker_failed: 'No se pudo iniciar el reconocimiento. Vuelve a abrir la app y actualiza Android System WebView.',
   failed: 'No ha funcionado.', failed_detail: 'No ha funcionado. Inténtalo de nuevo. ({detail}, memoria {gb} GB)',
